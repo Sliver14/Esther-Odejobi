@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function AboutSection() {
   return (
@@ -9,24 +10,24 @@ export function AboutSection() {
       <div className="container-custom">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Image side */}
-          <div className="relative order-2 lg:order-1">
-            <div className="rounded-3xl p-8 bg-gradient-to-br from-primary/20 to-accent/10 flex items-center justify-center">
+          <Reveal direction="right" className="relative order-2 lg:order-1">
+            <div className="rounded-3xl p-8 bg-gradient-to-br from-primary/20 to-accent/10 flex items-center justify-center transition-transform duration-500 hover:scale-[1.01]">
               <div className="text-center space-y-4 py-12 md:py-16">
-                <div className="w-36 h-36 mx-auto rounded-full overflow-hidden border-4 border-primary/40">
+                <div className="w-36 h-36 mx-auto rounded-full overflow-hidden border-4 border-primary/40 shadow-lg">
                   <img
                     src="/esther-about2.png"
                     alt="Esther Odejobi"
-                    className="object-cover object-[center_15%] w-full h-full"
+                    className="object-cover object-[center_15%] w-full h-full transition-transform duration-500 hover:scale-105"
                   />
                 </div>
                 <p className="text-anti-flash-white/60 text-sm">Esther Odejobi</p>
               </div>
             </div>
-          </div>
+          </Reveal>
 
 
           {/* Content side */}
-          <div className="order-1 lg:order-2 space-y-6">
+          <Reveal direction="left" delay={120} className="order-1 lg:order-2 space-y-6">
             <p className="text-sm uppercase tracking-widest text-primary">
               About Me
             </p>
@@ -54,7 +55,7 @@ export function AboutSection() {
                 <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
             </Button>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

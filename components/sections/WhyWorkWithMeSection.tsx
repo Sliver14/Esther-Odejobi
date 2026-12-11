@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/ui/Reveal";
 
 const journeySteps = [
   {
@@ -36,28 +37,29 @@ export function WhyWorkWithMeSection() {
     <section id="why-work-with-me" className="section-padding bg-background">
       <div className="container-custom">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <Reveal className="text-center max-w-3xl mx-auto mb-16">
           <p className="text-sm uppercase tracking-widest text-primary mb-4">
             Where Are You on Your Money Journey?
           </p>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-semibold">
             Find Your <span className="text-gradient">Starting Point</span>
           </h2>
-        </div>
+        </Reveal>
 
         {/* Journey Steps */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6 mb-12">
           {journeySteps.map((step, index) => (
-            <div
-              key={step.title}
-              className={`${step.color} rounded-2xl p-6 text-center hover:scale-105 transition-transform cursor-pointer`}
-            >
-              <div className="w-12 h-12 rounded-full bg-background/20 flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold">{index + 1}</span>
+            <Reveal key={step.title} delay={index * 90}>
+              <div
+                className={`${step.color} h-full rounded-2xl p-6 text-center hover:scale-105 hover:shadow-lg transition-all duration-300 cursor-pointer`}
+              >
+                <div className="w-12 h-12 rounded-full bg-background/20 flex items-center justify-center mx-auto mb-4">
+                  <span className="text-2xl font-bold">{index + 1}</span>
+                </div>
+                <h3 className="font-heading font-semibold mb-2">{step.title}</h3>
+                <p className="text-sm opacity-90">{step.description}</p>
               </div>
-              <h3 className="font-heading font-semibold mb-2">{step.title}</h3>
-              <p className="text-sm opacity-90">{step.description}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
 

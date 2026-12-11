@@ -11,6 +11,7 @@ const navLinks = [
   { name: "Home", href: "/#home" },
   { name: "About", href: "/#about" },
   { name: "Services", href: "/services" },
+  { name: "Impact & Reach", href: "/#impact" },
   { name: "Testimonials", href: "/#testimonials" },
   { name: "FAQ", href: "/#faq" },
   { name: "Free Resources", href: "/#free-resources" },

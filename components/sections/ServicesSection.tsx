@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BookOpen, Lightbulb, Heart } from "lucide-react";
+import { Reveal } from "@/components/ui/Reveal";
 
 const methodSteps = [
   {
@@ -33,7 +34,7 @@ export function ServicesSection() {
     <section id="services" className="section-padding bg-background">
       <div className="container-custom">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <Reveal className="text-center max-w-3xl mx-auto mb-16">
           <p className="text-sm uppercase tracking-widest text-primary mb-4">
             My Signature Method
           </p>
@@ -43,30 +44,31 @@ export function ServicesSection() {
           <p className="text-lg text-muted-foreground">
             Practical Education + Implementation + Wellness
           </p>
-        </div>
+        </Reveal>
 
         {/* Method Cards */}
         <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-          {methodSteps.map((step) => (
-            <div
-              key={step.title}
-              className="group bg-card rounded-2xl p-8 border border-border hover:border-primary/30 hover:shadow-lg transition-all duration-300 text-center"
-            >
-              {/* Icon */}
+          {methodSteps.map((step, idx) => (
+            <Reveal key={step.title} delay={idx * 110}>
               <div
-                className={`w-16 h-16 ${step.color} rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform`}
+                className="group h-full bg-card rounded-2xl p-8 border border-border hover:border-primary/30 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 text-center"
               >
-                <step.icon className="w-8 h-8 text-primary-foreground" />
-              </div>
+                {/* Icon */}
+                <div
+                  className={`w-16 h-16 ${step.color} rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform`}
+                >
+                  <step.icon className="w-8 h-8 text-primary-foreground" />
+                </div>
 
-              {/* Content */}
-              <h3 className="text-xl font-heading font-semibold mb-4">
-                {step.title}
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {step.description}
-              </p>
-            </div>
+                {/* Content */}
+                <h3 className="text-xl font-heading font-semibold mb-4">
+                  {step.title}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
+            </Reveal>
           ))}
         </div>
 

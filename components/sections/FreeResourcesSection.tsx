@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -9,6 +9,11 @@ import {
   Sparkles,
   Mail,
   ArrowRight,
+  Maximize2,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Check,
 } from "lucide-react";
 import { toast } from "sonner";
 import KitForm from "../KitForm";
@@ -64,6 +69,7 @@ export function FreeResourcesSection() {
   const [email, setEmail] = useState("");
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const [selectedCards, setSelectedCards] = useState<Set<string>>(new Set());
+  const [previewIndex, setPreviewIndex] = useState<number | null>(null);
 
   const handleSubscribe = (e: FormEvent) => {
     e.preventDefault();
@@ -111,6 +117,28 @@ export function FreeResourcesSection() {
   };
 
   const affirmationResource = freeResources.find(r => r.type === "gallery") as Resource | undefined;
+  const galleryItems = affirmationResource?.galleryItems ?? [];
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (previewIndex === null || galleryItems.length === 0) return;
+      if (e.key === "Escape") setPreviewIndex(null);
+      if (e.key === "ArrowRight") {
+        setPreviewIndex((prev) =>
+          prev === null ? null : (prev + 1) % galleryItems.length
+        );
+      }
+      if (e.key === "ArrowLeft") {
+        setPreviewIndex((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + galleryItems.length) % galleryItems.length
+        );
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [previewIndex, galleryItems.length]);
 
   return (
     <section id="free-resources" className="section-padding bg-card">
@@ -232,15 +260,15 @@ export function FreeResourcesSection() {
             </div>
             
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 mb-10">
-              {affirmationResource.galleryItems?.map((item) => {
+              {galleryItems.map((item, idx) => {
                 const isSelected = selectedCards.has(item.fileName);
                 return (
                   <div
                     key={item.fileName}
-                    className={`relative bg-muted rounded-2xl overflow-hidden cursor-pointer transition-all aspect-square ${
+                    className={`group relative bg-muted rounded-2xl overflow-hidden cursor-pointer transition-all aspect-square ${
                       isSelected
-                        ? "ring-4 ring-primary shadow-lg scale-105"
-                        : "hover:shadow-md hover:scale-102"
+                        ? "ring-4 ring-white shadow-lg scale-[1.02]"
+                        : "hover:shadow-md hover:scale-[1.02]"
                     }`}
                     onClick={() => toggleCardSelection(item.fileName)}
                   >
@@ -249,17 +277,27 @@ export function FreeResourcesSection() {
                       alt={item.title}
                       className="w-full h-full object-cover"
                     />
+                    {/* Full-screen preview button */}
+                    <button
+                      type="button"
+                      aria-label={`View ${item.title} in full screen`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setPreviewIndex(idx);
+                      }}
+                      className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-black text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-md"
+                    >
+                      <Maximize2 className="w-4 h-4" />
+                    </button>
+
                     {/* Selection overlay */}
                     {isSelected && (
-                      <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-                        <svg className="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
+                      <div className="absolute inset-0 bg-black/55 flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-full bg-mountain-meadow text-white flex items-center justify-center shadow-lg">
+                          <Check className="w-7 h-7" />
+                        </div>
                       </div>
                     )}
-                    {/* <p className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3 text-white text-sm font-medium text-center">
-                      {item.title}
-                    </p> */}
                   </div>
                 );
               })}
@@ -274,6 +312,94 @@ export function FreeResourcesSection() {
               Download Selected ({selectedCards.size})
             </Button>
           </div>
+        </div>
+      )}
+
+      {/* Full-Screen Affirmation Card Lightbox */}
+      {previewIndex !== null && galleryItems[previewIndex] && (
+        <div
+          className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8"
+          onClick={() => setPreviewIndex(null)}
+        >
+          <button
+            type="button"
+            aria-label="Close full screen view"
+            onClick={() => setPreviewIndex(null)}
+            className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <X className="w-6 h-6" />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Previous card"
+            onClick={(e) => {
+              e.stopPropagation();
+              setPreviewIndex(
+                (previewIndex - 1 + galleryItems.length) % galleryItems.length
+              );
+            }}
+            className="absolute left-4 sm:left-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+
+          <div
+            className="relative max-w-4xl max-h-[78vh] w-full flex flex-col items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={galleryItems[previewIndex].fileName}
+              alt={galleryItems[previewIndex].title}
+              className="max-h-[75vh] max-w-full object-contain rounded-2xl shadow-2xl"
+            />
+
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <span className="text-xs text-white/70 px-3 py-1.5 rounded-full bg-white/10">
+                {previewIndex + 1} / {galleryItems.length}
+              </span>
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                className="rounded-full"
+                onClick={() =>
+                  toggleCardSelection(galleryItems[previewIndex].fileName)
+                }
+              >
+                <Check className="w-4 h-4 mr-1.5" />
+                {selectedCards.has(galleryItems[previewIndex].fileName)
+                  ? "Selected"
+                  : "Select Card"}
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                className="rounded-full"
+                asChild
+              >
+                <a
+                  href={galleryItems[previewIndex].fileName}
+                  download
+                >
+                  <Download className="w-4 h-4 mr-1.5" />
+                  Download
+                </a>
+              </Button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            aria-label="Next card"
+            onClick={(e) => {
+              e.stopPropagation();
+              setPreviewIndex((previewIndex + 1) % galleryItems.length);
+            }}
+            className="absolute right-4 sm:right-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
         </div>
       )}
     </section>

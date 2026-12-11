@@ -2,6 +2,8 @@
 
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Instagram } from "lucide-react";
+import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function HeroSection() {
   return (
@@ -9,19 +11,19 @@ export function HeroSection() {
       <section id="home" className="relative min-h-[85vh] flex items-center overflow-hidden pt-16 md:pt-0 bg-gradient-to-br from-mint/30 via-background to-secondary/50">
 
         {/* Decorative shapes */}
-        <div className="absolute top-20 right-10 w-16 h-16 text-primary opacity-20">
+        <div className="absolute top-20 right-10 w-16 h-16 text-primary opacity-20 animate-float">
           <svg viewBox="0 0 100 100" fill="currentColor">
             <polygon points="50,0 100,100 0,100" />
           </svg>
         </div>
 
-        <div className="absolute top-40 right-[20%] w-8 h-8 text-accent opacity-30 rotate-45">
+        <div className="absolute top-40 right-[20%] w-8 h-8 text-accent opacity-30 rotate-45 animate-float delay-200">
           <svg viewBox="0 0 100 100" fill="currentColor">
             <rect width="100" height="100" />
           </svg>
         </div>
 
-        <div className="absolute bottom-32 left-[15%] w-12 h-12 text-frog opacity-20">
+        <div className="absolute bottom-32 left-[15%] w-12 h-12 text-frog opacity-20 animate-float delay-400">
           <svg viewBox="0 0 100 100" fill="currentColor">
             <circle cx="50" cy="50" r="50" />
           </svg>
@@ -129,25 +131,35 @@ export function HeroSection() {
       {/* Stats Bar */}
       <section className="relative -mt-12 z-10">
         <div className="container-custom">
-          <div className="bg-gradient-to-r from-primary via-accent to-primary rounded-2xl shadow-lg">
-            <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-primary-foreground/20">
-              {[
-                { number: "1,000+", label: "Lives Impacted" },
-                { number: "3+", label: "Years Experience" },
-                { number: "80+", label: "Sessions Delivered" },
-                { number: "4.9★", label: "Client Rating" },
-              ].map((stat, index) => (
-                <div key={index} className="p-5 md:p-8 text-center text-primary-foreground">
-                  <div className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold mb-1">
-                    {stat.number}
+          <Reveal direction="up" delay={150}>
+            <div className="bg-gradient-to-r from-primary via-accent to-primary rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-primary-foreground/20">
+                {[
+                  { end: 1000, suffix: "+", decimals: 0, label: "Lives Impacted" },
+                  { end: 3, suffix: "+", decimals: 0, label: "Years Experience" },
+                  { end: 80, suffix: "+", decimals: 0, label: "Sessions Delivered" },
+                  { end: 4.9, suffix: "★", decimals: 1, label: "Client Rating" },
+                ].map((stat, index) => (
+                  <div
+                    key={index}
+                    className="p-5 md:p-8 text-center text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5"
+                  >
+                    <div className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold mb-1 tabular-nums">
+                      <AnimatedCounter
+                        end={stat.end}
+                        suffix={stat.suffix}
+                        decimals={stat.decimals}
+                        duration={1700}
+                      />
+                    </div>
+                    <div className="text-xs sm:text-sm md:text-base opacity-90">
+                      {stat.label}
+                    </div>
                   </div>
-                  <div className="text-xs sm:text-sm md:text-base opacity-90">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>
