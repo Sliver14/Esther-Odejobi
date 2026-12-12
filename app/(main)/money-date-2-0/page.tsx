@@ -743,10 +743,8 @@ export default function MoneyDate2Page() {
               </h2>
 
               <div className="space-y-4">
-                <a
-                  href="https://mide-photography.pixieset.com/moneydatewithtea"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/money-date-1-0"
                   className="group block bg-white/5 border border-white/10 hover:border-mountain-meadow/50 hover:bg-white/10 rounded-2xl p-6 transition-all"
                 >
                   <div className="flex items-center justify-between text-xs uppercase tracking-widest text-mountain-meadow mb-2">
@@ -758,11 +756,11 @@ export default function MoneyDate2Page() {
                       The beginning of the Money Date experience.
                     </p>
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-mountain-meadow shrink-0 group-hover:translate-x-0.5 transition-transform">
-                      View Gallery
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      Explore Edition
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
-                </a>
+                </Link>
 
                 <div className="bg-white/10 border border-mountain-meadow/40 rounded-2xl p-6">
                   <div className="flex items-center justify-between text-xs uppercase tracking-widest text-mountain-meadow mb-2">

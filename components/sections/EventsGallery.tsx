@@ -17,8 +17,8 @@ const eventList = [
     impact:
       "Sparked a thriving community of young professionals taking intentional control of their financial journey.",
     image: "/events/Screenshot 2026-01-07 205442.png",
-    galleryLink: "https://mide-photography.pixieset.com/moneydatewithtea",
-    ctaLabel: "View Photo Gallery",
+    galleryLink: "/money-date-1-0",
+    ctaLabel: "Explore Highlights & Gallery",
   },
   {
     title: "Money Date 2.0",
