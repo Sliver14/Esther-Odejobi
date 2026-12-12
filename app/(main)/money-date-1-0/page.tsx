@@ -259,15 +259,6 @@ export default function MoneyDate1Page() {
                 memorable moments that shaped our growing community.
               </p>
             </div>
-            <a
-              href="https://mide-photography.pixieset.com/moneydatewithtea/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline shrink-0"
-            >
-              View Full Pixieset Gallery
-              <ExternalLink className="w-4 h-4" />
-            </a>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
