@@ -87,31 +87,7 @@ const eventVideos = [
     title: "Panelists Spotlight",
     category: "Speakers",
   },
-  {
-    id: "1-PWOZTwDN3kt5LzvakUl4dguQ8WBNC7_",
-    title: "Host & Attendee Feedback",
-    category: "Testimonials",
-  },
-  {
-    id: "1D40iLb6ubE1LX1RbMlopmA-j_bIcQIHz",
-    title: "Red Carpet Moments",
-    category: "Arrivals",
-  },
-  {
-    id: "1mT_TrjPitUs3FrUOlML1YJ-GR5AN3b0I",
-    title: "Venue & Atmosphere",
-    category: "Experience",
-  },
-  {
-    id: "1atDlX37eyqcUEFQsES___pq8kEvCTYgB",
-    title: "Registration & Check-In",
-    category: "Experience",
-  },
-  {
-    id: "1LH7bOmqjWSJkddPbf9F5zqfW_1CADSGD",
-    title: "Money Date 2.0 Reel",
-    category: "Reel",
-  },
+
 ];
 
 interface Speaker {
@@ -137,6 +113,7 @@ const speakers: Speaker[] = [
       "Dr. Ogwu began his professional career with then SunTrust Savings and Loans Limited (now SunTrust Bank), where he rose to become Head of Mortgage Banking. He subsequently served as Business Development Manager at Resort Savings and Loans Plc and later as Group Head, North Region, at Imperial Homes Mortgage Bank.",
       "He currently serves as Executive Director/Chief Operating Officer of AG Mortgage Bank Plc, where he has contributed significantly to the institution's growth and to wider conversations around housing finance and bridging the housing deficit.",
     ],
+    img: "/facilatator/Dr Simon Ogwu.jpg",
     initials: "SO",
   },
   {
@@ -218,12 +195,15 @@ const testimonials = [
 ];
 
 const supportingPartners = [
-  { name: "Tryb", logo: "/partners logo/tryb.png" },
-  { name: "Rehoboth Agri-Foods", logo: "/partners logo/rehoboth.png" },
-  { name: "OmaBooks", logo: "/partners logo/omabooks.png" },
-  { name: "Event Ninja", logo: "/partners logo/event_ninja.png" },
-  { name: "Totu Shot It", logo: "/partners logo/totu_shotit.png" },
-  { name: "MorezHub", logo: "/partners logo/morezhub.png" },
+  { name: "House of Noma", logo: "/partners logo/house_of_noma.jpg", bgClass: "bg-black" },
+  { name: "Swiftsense Branding Ltd.", logo: "/partners logo/swiftsense.jpg", bgClass: "bg-[#0E704D]" },
+  { name: "Nola Africa", logo: "/partners logo/nola_africa.jpg", bgClass: "bg-white" },
+  { name: "Tryb", logo: "/partners logo/tryb.png", bgClass: "bg-white" },
+  { name: "Rehoboth Agri-Foods", logo: "/partners logo/rehoboth.png", bgClass: "bg-white" },
+  { name: "OmaBooks", logo: "/partners logo/omabooks.png", bgClass: "bg-white" },
+  { name: "Event Ninja", logo: "/partners logo/event_ninja.png", bgClass: "bg-white" },
+  { name: "Totu Shot It", logo: "/partners logo/totu_shotit.png", bgClass: "bg-white" },
+  { name: "MorezHub", logo: "/partners logo/morezhub.png", bgClass: "bg-white" },
 ];
 
 export default function MoneyDate2Page() {
@@ -393,15 +373,6 @@ export default function MoneyDate2Page() {
                 Money Date 2.0 visually.
               </p>
             </div>
-            <a
-              href="https://drive.google.com/drive/folders/14hwklG6W_vnzN61Q0qEA_P9CIMNVxbix"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline shrink-0"
-            >
-              View Full Drive Album
-              <ExternalLink className="w-4 h-4" />
-            </a>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -633,17 +604,17 @@ export default function MoneyDate2Page() {
               Lead Sponsors
             </p>
             <div className="flex flex-wrap justify-center gap-6">
-              <div className="bg-white border-2 border-amber-400/70 rounded-2xl px-8 py-6 shadow-md flex items-center gap-4 min-w-[260px]">
-                <div className="w-12 h-12 rounded-xl bg-emerald-900 text-amber-300 flex items-center justify-center shrink-0">
-                  <Building2 className="w-6 h-6" />
-                </div>
-                <div className="text-left">
-                  <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-amber-600 bg-amber-100 px-2 py-0.5 rounded-full mb-1">
-                    Lead Sponsor
-                  </span>
-                  <div className="text-base font-heading font-bold text-rich-black">
-                    AG Mortgage Bank Plc
-                  </div>
+              <div className="bg-white border-2 border-amber-400/70 rounded-2xl px-8 py-6 shadow-md flex items-center justify-center min-w-[260px] relative">
+                <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 text-[10px] font-bold uppercase tracking-widest text-amber-700 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded-full">
+                  Lead Sponsor
+                </span>
+                <div className="relative w-48 h-14">
+                  <Image
+                    src="/partners logo/ag_mortgage_bank.jpg"
+                    alt="AG Mortgage Bank Plc - Lead Sponsor"
+                    fill
+                    className="object-contain"
+                  />
                 </div>
               </div>
 
@@ -668,11 +639,11 @@ export default function MoneyDate2Page() {
             <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-5">
               Supporting Partners
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div className="flex flex-wrap justify-center gap-4">
               {supportingPartners.map((partner) => (
                 <div
                   key={partner.name}
-                  className="bg-white rounded-2xl p-5 h-24 flex items-center justify-center border border-border/50 shadow-sm"
+                  className={`${partner.bgClass} rounded-2xl p-4 h-24 w-[160px] sm:w-[185px] flex items-center justify-center border border-border/50 shadow-sm hover:shadow-md transition-shadow`}
                 >
                   <div className="relative w-full h-full">
                     <Image
@@ -824,7 +795,7 @@ export default function MoneyDate2Page() {
           </p>
           <Button size="lg" className="rounded-full px-8" asChild>
             <a
-              href="https://www.instagram.com/theesther.oj/"
+              href="https://www.instagram.com/moneydatewitheo?knvt=cTk5ZnhyYjdsZnRw&utm_source=qr"
               target="_blank"
               rel="noopener noreferrer"
             >

@@ -5,22 +5,34 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/Reveal";
-import { ArrowRight, ExternalLink, Calendar, MapPin, Sparkles } from "lucide-react";
-
-const featuredEvent = {
-  title: "Money Date with Esther Odejobi 2.0",
-  category: "Flagship Event",
-  date: "October 10, 2026",
-  location: "Lagos, Nigeria",
-  description:
-    "Beyond Money: Building a Life That Thrives. A transformative live Lagos experience bringing 120+ participants together for honest conversations on finance, entrepreneurship, and holistic wellness.",
-  impact:
-    "120+ participants, 4+ expert voices, 5+ on-site health screening services, and national press coverage in Independent Newspaper.",
-  image: "/events/money-date-2-0.jpg",
-  link: "/money-date-2-0",
-};
+import { ArrowRight, ExternalLink, Sparkles } from "lucide-react";
 
 const eventList = [
+  {
+    title: "Money Date 1.0",
+    category: "Flagship Event",
+    date: "July 26, 2025",
+    description:
+      "The inaugural physical Money Date experience — creating a safe, intentional space for real-life conversations around money, mindset, and financial clarity.",
+    impact:
+      "Sparked a thriving community of young professionals taking intentional control of their financial journey.",
+    image: "/events/Screenshot 2026-01-07 205442.png",
+    galleryLink: "https://mide-photography.pixieset.com/moneydatewithtea",
+    ctaLabel: "View Photo Gallery",
+  },
+  {
+    title: "Money Date 2.0",
+    category: "Flagship Event",
+    date: "October 10, 2026 · Lagos, Nigeria",
+    description:
+      "Beyond Money: Building a Life That Thrives. A transformative live Lagos experience bringing 120+ participants together for honest conversations on finance, entrepreneurship, and holistic wellness.",
+    impact:
+      "120+ participants, 4+ expert voices, 5+ on-site health screening services, and national press coverage.",
+    image: "/events/money-date-2-0.jpg",
+    galleryLink: "/money-date-2-0",
+    ctaLabel: "Explore Highlights & Gallery",
+    featured: true,
+  },
   {
     title: "2024 in Review, 2025 in View: Your Financial Blueprint",
     category: "Webinar",
@@ -54,17 +66,6 @@ const eventList = [
     image: "/events/WhatsApp Image 2026-01-07 at 13.00.34_e5de1a2d.jpg",
     galleryLink: "",
   },
-  {
-    title: "Money Date 1.0",
-    category: "Flagship Event",
-    date: "July 26, 2025",
-    description:
-      "The inaugural physical Money Date experience — creating a safe, intentional space for real-life conversations around money, mindset, and financial clarity.",
-    impact:
-      "Sparked a thriving community of young professionals taking intentional control of their financial journey.",
-    image: "/events/Screenshot 2026-01-07 205442.png",
-    galleryLink: "https://mide-photography.pixieset.com/moneydatewithtea",
-  },
 ];
 
 export function EventsGallery() {
@@ -89,79 +90,21 @@ export function EventsGallery() {
           </p>
         </Reveal>
 
-        {/* Featured Editorial Event Card (Money Date 2.0) */}
-        <Reveal delay={100} className="mb-10">
-          <Link
-            href={featuredEvent.link}
-            className="group block bg-white rounded-3xl overflow-hidden border border-border/50 shadow-sm hover:shadow-xl hover:border-primary/40 transition-all duration-300"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-5 relative bg-rich-black overflow-hidden flex items-center justify-center p-4 sm:p-6">
-                <img
-                  src={featuredEvent.image}
-                  alt=""
-                  aria-hidden="true"
-                  className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-35 pointer-events-none"
-                />
-                <img
-                  src={featuredEvent.image}
-                  alt={featuredEvent.title}
-                  className="relative z-10 w-full h-auto max-h-[420px] object-contain rounded-xl group-hover:scale-[1.03] transition-transform duration-500"
-                />
-                <div className="absolute top-4 left-4 z-20">
-                  <Badge className="bg-mountain-meadow text-white border-none px-3 py-1 shadow-md">
-                    <Sparkles className="w-3 h-3 mr-1.5" />
-                    {featuredEvent.category}
-                  </Badge>
-                </div>
-              </div>
-
-              <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-muted-foreground mb-3">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-primary" />
-                      {featuredEvent.date}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-primary" />
-                      {featuredEvent.location}
-                    </span>
-                  </div>
-
-                  <h3 className="text-2xl sm:text-3xl font-heading font-bold text-rich-black group-hover:text-primary transition-colors mb-4">
-                    {featuredEvent.title}
-                  </h3>
-
-                  <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-4">
-                    {featuredEvent.description}
-                  </p>
-
-                  <div className="bg-secondary/50 border border-border/50 rounded-2xl p-4 text-xs sm:text-sm text-rich-black/80">
-                    <span className="font-semibold text-primary">Impact: </span>
-                    {featuredEvent.impact}
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-border/40 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                    Explore Event Highlights, Gallery &amp; Press
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </div>
-              </div>
-            </div>
-          </Link>
-        </Reveal>
-
-        {/* Blog-Post Style Event List */}
+        {/* Blog-Post Style Event List: Money Date 1.0 -> Money Date 2.0 -> Other Events */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {eventList.map((event, index) => {
             const hasLink =
               event.galleryLink && event.galleryLink.trim() !== "";
+            const isInternal =
+              hasLink && event.galleryLink.startsWith("/");
 
             const cardContent = (
-              <article className="group h-full bg-white rounded-3xl overflow-hidden border border-border/50 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col">
+              <article
+                className={`group h-full bg-white rounded-3xl overflow-hidden border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col ${event.featured
+                  ? "border-primary/40 ring-1 ring-primary/15"
+                  : "border-border/50"
+                  }`}
+              >
                 <div className="relative w-full bg-muted/60 overflow-hidden flex items-center justify-center p-3 sm:p-4 min-h-[220px] max-h-[340px]">
                   <img
                     src={event.image}
@@ -176,9 +119,16 @@ export function EventsGallery() {
                   />
                   <div className="absolute top-4 left-4 z-20">
                     <Badge
-                      variant="secondary"
-                      className="bg-white/95 text-rich-black backdrop-blur-sm shadow-sm"
+                      variant={event.featured ? "default" : "secondary"}
+                      className={
+                        event.featured
+                          ? "bg-mountain-meadow text-white border-none shadow-sm"
+                          : "bg-white/95 text-rich-black backdrop-blur-sm shadow-sm"
+                      }
                     >
+                      {event.featured && (
+                        <Sparkles className="w-3 h-3 mr-1" />
+                      )}
                       {event.category}
                     </Badge>
                   </div>
@@ -204,9 +154,14 @@ export function EventsGallery() {
                       </span>
                       {event.impact}
                     </p>
-                    {hasLink ? (
+                    {isInternal ? (
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary shrink-0">
-                        Gallery
+                        {event.ctaLabel || "View Highlights"}
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                      </span>
+                    ) : hasLink ? (
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary shrink-0">
+                        {event.ctaLabel || "Gallery"}
                         <ExternalLink className="w-3.5 h-3.5" />
                       </span>
                     ) : (
@@ -221,7 +176,11 @@ export function EventsGallery() {
 
             return (
               <Reveal key={event.title} delay={(index % 2) * 100}>
-                {hasLink ? (
+                {isInternal ? (
+                  <Link href={event.galleryLink} className="block h-full">
+                    {cardContent}
+                  </Link>
+                ) : hasLink ? (
                   <a
                     href={event.galleryLink}
                     target="_blank"
